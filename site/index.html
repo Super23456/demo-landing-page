@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment Control Room — DevOps Toolchain &amp; Roadmap</title>
+<meta name="description" content="Landing page สาธิต DevOps toolchain ครบทั้ง 8 สเตจ พร้อม roadmap 4 เฟส และ DORA metrics — build เป็น Docker image ได้ทันที">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0e16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deployment Control Room — DevOps Toolchain &amp; Roadmap">
+<meta property="og:description" content="แผนภาพ toolchain 8 สเตจ, roadmap 4 เฟส และ DORA metrics ในหน้าเดียว">
+<meta property="og:locale" content="th_TH">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0e16'/%3E%3Cpath d='M8 20l5-9 5 6 3-4 3 7z' fill='none' stroke='%23f0a53c' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+</head>
+<body>
+<a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <a class="brand" href="#top" aria-label="Deployment Control Room หน้าแรก">
+      <span class="brand-mark" aria-hidden="true">◇</span>
+      <span><strong>control&#8203;room</strong><span>/devops</span></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="เมนูหลัก">
+      <a href="#pipeline">Pipeline</a>
+      <a href="#toolchain">Toolchain</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#metrics">Metrics</a>
+      <a href="#quickstart">Quickstart</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="สลับธีมสว่าง/มืด" title="สลับธีม">☾</button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="เปิด/ปิดเมนู">≡</button>
+      <a class="btn btn-primary" href="#quickstart">docker build</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="shell hero-grid">
+      <div>
+        <p class="eyebrow">Reference DevOps Platform · v1.0</p>
+        <h1>
+          <span class="line"><span>ส่งของขึ้น</span></span>
+          <span class="line"><span><em>production</em></span></span>
+          <span class="line"><span>ทุกวัน โดยไม่กลัว</span></span>
+        </h1>
+        <p class="hero-lead">
+          พิมพ์เขียวของ toolchain ที่ร้อยทุกสเตจตั้งแต่ <b>Plan → Monitor</b> เข้าด้วยกัน
+          พร้อม roadmap 4 เฟสที่บอกชัดว่าอะไรทำก่อน อะไรรอได้ และวัดผลด้วยตัวเลขอะไร
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#roadmap">ดู Roadmap<span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#toolchain">สำรวจ Toolchain</a>
+        </div>
+        <p class="hero-note">หน้านี้เป็น static site · build เป็น Docker image ~93 MB · เสิร์ฟด้วย nginx alpine แบบ non-root</p>
+      </div>
+
+      <div class="panel reveal" aria-label="ตัวอย่างสถานะ pipeline">
+        <div class="panel-head">
+          <span class="lhs"><span class="dot pulse" aria-hidden="true"></span> pipeline · main</span>
+          <span>#248</span>
+        </div>
+        <div class="meter" aria-hidden="true"><i></i></div>
+        <ul class="run-list">
+          <li class="run" data-state="pass"><span class="tick">✓</span><span>lint &amp; typecheck</span><span class="run-time">12s</span></li>
+          <li class="run" data-state="pass"><span class="tick">✓</span><span>unit tests · 412 passed</span><span class="run-time">48s</span></li>
+          <li class="run" data-state="pass"><span class="tick">✓</span><span>trivy image scan</span><span class="run-time">31s</span></li>
+          <li class="run" data-state="run"><span class="tick">◐</span><span>docker buildx · linux/amd64</span><span class="run-time">1m 04s</span></li>
+          <li class="run" data-state="queue"><span class="tick">○</span><span>argo sync · staging</span><span class="run-time">—</span></li>
+          <li class="run" data-state="queue"><span class="tick">○</span><span>smoke test · canary 10%</span><span class="run-time">—</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="shell" style="margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);">
+      <div class="stat-strip reveal">
+        <div class="stat"><b>8<span class="unit">stages</span></b><span>ครอบคลุมทั้งวงจร</span></div>
+        <div class="stat"><b>24<span class="unit">tools</span></b><span>เครื่องมือที่เลือกใช้จริง</span></div>
+        <div class="stat"><b>4<span class="unit">phases</span></b><span>โรดแมป 12 เดือน</span></div>
+        <div class="stat"><b>1<span class="unit">cmd</span></b><span>docker compose up</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pipeline">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">01 — Pipeline</p>
+        <h2>แปดสเตจ หนึ่งสายพาน<br>ไม่มีช่วงไหนที่ทำมือ</h2>
+        <p>ทุกสเตจมีเจ้าของ มีเครื่องมือ และมีเกณฑ์ผ่าน/ไม่ผ่านที่ชัดเจน งานที่ยังทำมืออยู่คือหนี้ที่ต้องขึ้น roadmap</p>
+      </div>
+
+      <div class="rail-wrap reveal">
+        <div class="rail" role="list">
+          <article class="stage" role="listitem" style="--stage-color: var(--c-flow);">
+            <span class="stage-idx">01 / PLAN</span>
+            <h3>วางแผน</h3>
+            <p>ตัดงานเป็นชิ้นที่ปล่อยได้ใน 1–3 วัน ทุกใบมี acceptance criteria</p>
+            <div class="chips"><span class="chip">Jira</span><span class="chip">ADR</span><span class="chip">Miro</span></div>
+          </article>
+
+          <article class="stage" role="listitem" style="--stage-color: var(--c-flow);">
+            <span class="stage-idx">02 / CODE</span>
+            <h3>เขียนโค้ด</h3>
+            <p>Trunk-based, PR อายุสั้น, review ภายใน 4 ชม. เป็นข้อตกลงของทีม</p>
+            <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">pre-commit</span></div>
+          </article>
+
+          <article class="stage" role="listitem" style="--stage-color: var(--c-signal);">
+            <span class="stage-idx">03 / BUILD</span>
+            <h3>บิลด์</h3>
+            <p>Build ครั้งเดียวได้ artifact เดียว ใช้ซ้ำทุก environment ไม่ build ใหม่</p>
+            <div class="chips"><span class="chip">Docker Buildx</span><span class="chip">BuildKit cache</span></div>
+          </article>
+
+          <article class="stage" role="listitem" style="--stage-color: var(--c-signal);">
+            <span class="stage-idx">04 / TEST</span>
+            <h3>ทดสอบ</h3>
+            <p>Unit → integration → e2e วิ่งขนาน เกณฑ์ coverage ขั้นต่ำ 80%</p>
+            <div class="chips"><span class="chip">Vitest</span><span class="chip">Playwright</span><span class="chip">k6</span></div>
+          </article>
+
+          <article class="stage" role="listitem" style="--stage-color: var(--c-secure);">
+            <span class="stage-idx">05 / RELEASE</span>
+            <h3>ออกเวอร์ชัน</h3>
+            <p>Semantic version อัตโนมัติ, เซ็น image, แนบ SBOM ไปกับทุก release</p>
+            <div class="chips"><span class="chip">semantic-release</span><span class="chip">Cosign</span><span class="chip">Syft</span></div>
+          </article>
+
+          <article class="stage" role="listitem" style="--stage-color: var(--c-secure);">
+            <span class="stage-idx">06 / DEPLOY</span>
+            <h3>ดีพลอย</h3>
+            <p>GitOps — Git คือ single source of truth, rollback = revert commit</p>
+            <div class="chips"><span class="chip">Argo CD</span><span class="chip">Helm</span><span class="chip">Flagger</span></div>
+          </article>
+
+          <article class="stage" role="listitem" style="--stage-color: var(--c-ok);">
+            <span class="stage-idx">07 / OPERATE</span>
+            <h3>ดูแลระบบ</h3>
+            <p>Infra ทุกชิ้นมาจากโค้ด ไม่มีการแก้ผ่านหน้าคอนโซล</p>
+            <div class="chips"><span class="chip">Kubernetes</span><span class="chip">Terraform</span><span class="chip">Ansible</span></div>
+          </article>
+
+          <article class="stage" role="listitem" style="--stage-color: var(--c-ok);">
+            <span class="stage-idx">08 / MONITOR</span>
+            <h3>เฝ้าระวัง</h3>
+            <p>SLO เป็นตัวตั้ง alert ผูกกับ error budget ไม่ใช่ผูกกับ CPU</p>
+            <div class="chips"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">OTel</span></div>
+          </article>
+        </div>
+        <p class="rail-hint"><span aria-hidden="true">↔</span> เลื่อนแนวนอนเพื่อดูสเตจถัดไป</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="toolchain">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">02 — Toolchain</p>
+        <h2>เครื่องมือที่เลือกแล้ว<br>พร้อมเหตุผลว่าทำไม</h2>
+        <p>ไม่ได้เลือกเพราะดัง แต่เลือกเพราะเข้ากับขนาดทีม ต้นทุนที่รับได้ และทางออกตอนอยากย้าย</p>
+      </div>
+
+      <div class="bento">
+        <article class="cell cell-wide reveal" style="--cell-color: var(--c-flow);">
+          <div class="cell-head"><h3>Plan &amp; Source</h3><span class="cell-tag">foundation</span></div>
+          <p>งานทุกชิ้นสาวกลับไปหา commit ได้ และ commit ทุกก้อนสาวกลับไปหาใบงานได้</p>
+          <ul class="tool-list">
+            <li><b>GitHub</b><em>repo, PR, branch protection, CODEOWNERS</em></li>
+            <li><b>Conventional Commits</b><em>ต้นทางของ changelog และเลขเวอร์ชัน</em></li>
+            <li><b>ADR (Markdown)</b><em>บันทึกการตัดสินใจไว้ในรีโป ไม่ใช่ในแชท</em></li>
+          </ul>
+        </article>
+
+        <article class="cell cell-wide reveal" style="--cell-color: var(--c-signal);">
+          <div class="cell-head"><h3>CI — Build &amp; Test</h3><span class="cell-tag">automation</span></div>
+          <p>เป้าหมายคือรู้ผลภายใน 10 นาที ถ้าเกินนั้นคนจะเลิกรอแล้วเดาเอา</p>
+          <ul class="tool-list">
+            <li><b>GitHub Actions</b><em>reusable workflow + matrix build</em></li>
+            <li><b>Docker Buildx + BuildKit</b><em>layer cache ข้าม runner</em></li>
+            <li><b>Vitest / Playwright / k6</b><em>unit, e2e และ load ในสายเดียวกัน</em></li>
+          </ul>
+        </article>
+
+        <article class="cell reveal" style="--cell-color: var(--c-signal);">
+          <div class="cell-head"><h3>Containers</h3><span class="cell-tag">packaging</span></div>
+          <p>Image เล็ก รันด้วย non-root และ pin digest เสมอ</p>
+          <ul class="tool-list">
+            <li><b>Docker</b><em>multi-stage build</em></li>
+            <li><b>nginx-alpine</b><em>runtime ของ static site</em></li>
+            <li><b>GHCR</b><em>registry + retention policy</em></li>
+          </ul>
+        </article>
+
+        <article class="cell reveal" style="--cell-color: var(--c-ok);">
+          <div class="cell-head"><h3>Infrastructure</h3><span class="cell-tag">as code</span></div>
+          <p>ไม่มี resource ไหนเกิดจากการคลิกในคอนโซล</p>
+          <ul class="tool-list">
+            <li><b>Terraform</b><em>network, cluster, IAM</em></li>
+            <li><b>Helm</b><em>แพ็กเกจของ workload</em></li>
+            <li><b>Ansible</b><em>โหนดนอกคลัสเตอร์</em></li>
+          </ul>
+        </article>
+
+        <article class="cell reveal" style="--cell-color: var(--c-secure);">
+          <div class="cell-head"><h3>Delivery</h3><span class="cell-tag">gitops</span></div>
+          <p>สถานะจริงบนคลัสเตอร์ต้องตรงกับสิ่งที่อยู่ใน Git เสมอ</p>
+          <ul class="tool-list">
+            <li><b>Argo CD</b><em>sync + drift detection</em></li>
+            <li><b>Flagger</b><em>canary อัตโนมัติ</em></li>
+            <li><b>Kustomize</b><em>ค่าต่างกันรายสภาพแวดล้อม</em></li>
+          </ul>
+        </article>
+
+        <article class="cell cell-wide reveal" style="--cell-color: var(--c-flow);">
+          <div class="cell-head"><h3>Observability</h3><span class="cell-tag">feedback loop</span></div>
+          <p>วัดจากมุมผู้ใช้ก่อน แล้วค่อยไล่ลงไปหาสาเหตุที่ชั้นล่าง</p>
+          <ul class="tool-list">
+            <li><b>OpenTelemetry</b><em>มาตรฐานกลางของ trace/metric/log</em></li>
+            <li><b>Prometheus + Alertmanager</b><em>alert ผูกกับ SLO ไม่ใช่ CPU</em></li>
+            <li><b>Grafana + Loki</b><em>แดชบอร์ดและ log ที่ค้นได้</em></li>
+          </ul>
+        </article>
+
+        <article class="cell cell-wide reveal" style="--cell-color: var(--c-secure);">
+          <div class="cell-head"><h3>Security &amp; Supply chain</h3><span class="cell-tag">shift left</span></div>
+          <p>ด่านความปลอดภัยอยู่ใน pipeline ไม่ใช่รอตรวจตอนใกล้ขึ้น production</p>
+          <ul class="tool-list">
+            <li><b>Gitleaks</b><em>กัน secret หลุดตั้งแต่ pre-commit</em></li>
+            <li><b>Trivy</b><em>สแกน image และ IaC</em></li>
+            <li><b>Cosign + Syft</b><em>เซ็น image และแนบ SBOM</em></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">03 — Roadmap</p>
+        <h2>สี่เฟส สิบสองเดือน<br>แต่ละเฟสจบด้วยของที่ใช้ได้จริง</h2>
+        <p>ไม่ทำทุกอย่างพร้อมกัน แต่ละเฟสต้องส่งมอบความสามารถที่วัดผลได้ ก่อนขยับไปเฟสถัดไป</p>
+      </div>
+
+      <div class="roadmap">
+        <article class="phase reveal" data-status="done" style="--phase-color: var(--c-ok);">
+          <span class="phase-node" aria-hidden="true"></span>
+          <div class="phase-meta">
+            <span class="phase-when">Phase 1 · Q2 2026</span>
+            <h3>วางฐาน</h3>
+            <span class="pill" data-status="done">เสร็จแล้ว</span>
+            <p class="phase-goal">หยุดการ deploy ด้วยมือ และทำให้ทุกคน build ได้เหมือนกัน</p>
+          </div>
+          <div class="phase-body">
+            <ul class="deliverables">
+              <li><span class="mark">✓</span><span><b>รวมรีโปและตั้ง branch protection</b> — trunk-based, บังคับ review 1 คน, บังคับ status check</span></li>
+              <li><span class="mark">✓</span><span><b>Dockerfile มาตรฐาน</b> — multi-stage, non-root, healthcheck ครบทุกบริการ</span></li>
+              <li><span class="mark">✓</span><span><b>CI ขั้นต้น</b> — lint, test, build ทุก PR รู้ผลภายใน 10 นาที</span></li>
+            </ul>
+            <p class="phase-kpi">
+              <span>Lead time <b>3 วัน → 8 ชม.</b></span>
+              <span>Build ซ้ำได้ <b>100%</b></span>
+            </p>
+          </div>
+        </article>
+
+        <article class="phase reveal" data-status="active" style="--phase-color: var(--c-warn);">
+          <span class="phase-node" aria-hidden="true"></span>
+          <div class="phase-meta">
+            <span class="phase-when">Phase 2 · Q3 2026</span>
+            <h3>อัตโนมัติเต็มสาย</h3>
+            <span class="pill" data-status="active">กำลังทำ</span>
+            <p class="phase-goal">จาก merge ถึง production โดยไม่ต้องมีใครกดปุ่ม</p>
+          </div>
+          <div class="phase-body">
+            <ul class="deliverables">
+              <li><span class="mark">◐</span><span><b>GitOps ด้วย Argo CD</b> — staging sync อัตโนมัติ, production ต้องอนุมัติ</span></li>
+              <li><span class="mark">◐</span><span><b>Canary + auto rollback</b> — Flagger ตัดสินจาก error rate และ p95 latency</span></li>
+              <li><span class="mark">○</span><span><b>Ephemeral preview per PR</b> — ทุก PR ได้ URL ของตัวเอง ลบทิ้งเมื่อ merge</span></li>
+            </ul>
+            <p class="phase-kpi">
+              <span>Deploy <b>สัปดาห์ละ 1 → วันละ 5</b></span>
+              <span>Rollback <b>&lt; 5 นาที</b></span>
+            </p>
+          </div>
+        </article>
+
+        <article class="phase reveal" data-status="next" style="--phase-color: var(--c-flow);">
+          <span class="phase-node" aria-hidden="true"></span>
+          <div class="phase-meta">
+            <span class="phase-when">Phase 3 · Q4 2026</span>
+            <h3>ปลอดภัยและมองเห็น</h3>
+            <span class="pill" data-status="next">ถัดไป</span>
+            <p class="phase-goal">รู้ปัญหาก่อนลูกค้าโทรมา และพิสูจน์ที่มาของทุก artifact ได้</p>
+          </div>
+          <div class="phase-body">
+            <ul class="deliverables">
+              <li><span class="mark">○</span><span><b>SLO + error budget</b> — availability 99.9%, alert ผูกกับ budget burn rate</span></li>
+              <li><span class="mark">○</span><span><b>Tracing ครบทุกบริการ</b> — OpenTelemetry auto-instrument ทั้ง 12 บริการ</span></li>
+              <li><span class="mark">○</span><span><b>Supply chain security</b> — เซ็นด้วย Cosign, แนบ SBOM, บล็อก image ที่มี CVE ระดับ critical</span></li>
+            </ul>
+            <p class="phase-kpi">
+              <span>MTTR <b>4 ชม. → 30 นาที</b></span>
+              <span>Critical CVE ที่หลุดขึ้น prod <b>0</b></span>
+            </p>
+          </div>
+        </article>
+
+        <article class="phase reveal" data-status="planned" style="--phase-color: var(--c-secure);">
+          <span class="phase-node" aria-hidden="true"></span>
+          <div class="phase-meta">
+            <span class="phase-when">Phase 4 · Q1–Q2 2027</span>
+            <h3>ขยายเป็นแพลตฟอร์ม</h3>
+            <span class="pill" data-status="planned">วางแผนไว้</span>
+            <p class="phase-goal">ทีมใหม่ขึ้นระบบเองได้ภายในหนึ่งวัน โดยไม่ต้องรอทีม platform</p>
+          </div>
+          <div class="phase-body">
+            <ul class="deliverables">
+              <li><span class="mark">○</span><span><b>Golden path template</b> — สร้างบริการใหม่พร้อม CI/CD และแดชบอร์ดในคำสั่งเดียว</span></li>
+              <li><span class="mark">○</span><span><b>Policy as code</b> — OPA/Kyverno บังคับมาตรฐานแทนการรีวิวด้วยสายตา</span></li>
+              <li><span class="mark">○</span><span><b>FinOps &amp; autoscaling</b> — เห็นต้นทุนรายบริการ พร้อม right-sizing อัตโนมัติ</span></li>
+            </ul>
+            <p class="phase-kpi">
+              <span>Onboarding บริการใหม่ <b>2 สัปดาห์ → 1 วัน</b></span>
+              <span>ต้นทุนต่อ request <b>-30%</b></span>
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="metrics">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">04 — DORA</p>
+        <h2>ถ้าวัดไม่ได้<br>ก็ไม่รู้ว่าดีขึ้นจริงไหม</h2>
+        <p>สี่ตัวชี้วัดที่ใช้ตัดสินว่า roadmap คุ้มค่าหรือไม่ ตัวเลขในหน้านี้เป็นข้อมูลสาธิต</p>
+      </div>
+
+      <div class="dora reveal">
+        <article class="metric">
+          <span class="metric-key">Deployment frequency</span>
+          <span class="metric-val">5<span style="font-size:0.45em;color:var(--c-text-faint)"> /วัน</span></span>
+          <div class="bar"><i data-fill="84%"></i></div>
+          <span class="metric-from">จาก <s>1 / สัปดาห์</s> เมื่อ 6 เดือนก่อน</span>
+        </article>
+        <article class="metric">
+          <span class="metric-key">Lead time for change</span>
+          <span class="metric-val">8<span style="font-size:0.45em;color:var(--c-text-faint)"> ชม.</span></span>
+          <div class="bar"><i data-fill="72%"></i></div>
+          <span class="metric-from">จาก <s>3 วัน</s> — เป้าหมายถัดไป 2 ชม.</span>
+        </article>
+        <article class="metric">
+          <span class="metric-key">Change failure rate</span>
+          <span class="metric-val">4.2<span style="font-size:0.45em;color:var(--c-text-faint)"> %</span></span>
+          <div class="bar"><i data-fill="66%"></i></div>
+          <span class="metric-from">จาก <s>18%</s> หลังเปิด canary</span>
+        </article>
+        <article class="metric">
+          <span class="metric-key">Time to restore</span>
+          <span class="metric-val">31<span style="font-size:0.45em;color:var(--c-text-faint)"> นาที</span></span>
+          <div class="bar"><i data-fill="58%"></i></div>
+          <span class="metric-from">จาก <s>4 ชม.</s> — เป้าหมาย 15 นาที</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quickstart">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="eyebrow">05 — Quickstart</p>
+        <h2>รันเองได้ในเครื่อง<br>ด้วยคำสั่งเดียว</h2>
+        <p>ทั้งหน้าเป็น static asset ล้วน ไม่มี runtime dependency นอกจาก nginx</p>
+      </div>
+
+      <div class="quickstart">
+        <div class="panel term reveal">
+          <div class="panel-head">
+            <div class="tabs" role="tablist" aria-label="วิธีรัน">
+              <button class="tab" role="tab" id="tab-compose" aria-controls="pane-compose" aria-selected="true" type="button">compose</button>
+              <button class="tab" role="tab" id="tab-docker" aria-controls="pane-docker" aria-selected="false" type="button">docker</button>
+            </div>
+            <button class="copy-btn" id="copy-btn" type="button" data-copied="false">copy</button>
+          </div>
+
+          <div class="term-body" role="tabpanel" id="pane-compose" aria-labelledby="tab-compose">
+            <code>git clone https://github.com/Super23456/demo-landing-page.git</code>
+            <code>cd demo-landing-page</code>
+            <code>docker compose up -d --build</code>
+            <code class="out"># เปิด http://localhost:8080</code>
+          </div>
+
+          <div class="term-body" role="tabpanel" id="pane-docker" aria-labelledby="tab-docker" hidden>
+            <code>docker build -t devops-landing:1.0.0 .</code>
+            <code>docker run --rm -p 8080:8080 devops-landing:1.0.0</code>
+            <code class="out"># health check: curl -f http://localhost:8080/healthz</code>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <h3 style="font-size: var(--text-h3);">สิ่งที่อยู่ใน image</h3>
+          <ul class="facts">
+            <li><span class="k">base</span><span><b>nginx:1.29-alpine</b> — ไม่มี toolchain ของ build หลงเหลืออยู่ใน layer สุดท้าย</span></li>
+            <li><span class="k">user</span><span>รันด้วย <b>non-root (uid 101)</b> และเปิดพอร์ต <b>8080</b> ที่ไม่ใช่ privileged port</span></li>
+            <li><span class="k">health</span><span>มี <b>HEALTHCHECK</b> ยิงไปที่ <b>/healthz</b> ให้ orchestrator ใช้ตัดสินสถานะ</span></li>
+            <li><span class="k">headers</span><span>ตั้ง <b>CSP, HSTS, X-Content-Type-Options</b> และ <b>Referrer-Policy</b> จากฝั่ง nginx</span></li>
+            <li><span class="k">cache</span><span>asset cache <b>30 วัน</b> ส่วน <b>index.html</b> ตั้ง <b>no-cache</b> เสมอ เพื่อไม่ให้เบราว์เซอร์ค้างอยู่กับ build เก่า</span></li>
+            <li><span class="k">gzip</span><span>ไฟล์ถูก <b>pre-compress</b> ตั้งแต่ตอน build แล้วเสิร์ฟผ่าน <b>gzip_static</b> ไม่ต้องบีบซ้ำทุก request</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout reveal">
+        <div>
+          <h3>เอา blueprint นี้ไปใช้ต่อได้เลย</h3>
+          <p>โครงสร้างทั้งหมดอยู่ในรีโปเดียว ทั้ง Dockerfile, nginx config, compose file และ CI workflow — fork แล้วเปลี่ยนเนื้อหาให้เป็นของทีมคุณ</p>
+        </div>
+        <a class="btn btn-primary" href="https://github.com/Super23456/demo-landing-page" rel="noopener">เปิดใน GitHub<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">◇</span>
+          <span><strong>control&#8203;room</strong><span>/devops</span></span>
+        </a>
+        <p class="footer-blurb">โปรเจกต์สาธิตสำหรับอธิบาย DevOps toolchain และ roadmap ให้ทีมและผู้บริหารเห็นภาพเดียวกัน</p>
+      </div>
+      <div>
+        <h4>เนื้อหา</h4>
+        <ul>
+          <li><a href="#pipeline">Pipeline 8 สเตจ</a></li>
+          <li><a href="#toolchain">Toolchain</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#metrics">DORA metrics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>รีโป</h4>
+        <ul>
+          <li><a href="https://github.com/Super23456/demo-landing-page" rel="noopener">GitHub repository</a></li>
+          <li><a href="#quickstart">Docker quickstart</a></li>
+          <li><a href="/healthz">Health endpoint</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Deployment Control Room · demo project</span>
+      <span>built with docker + nginx · no tracking</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

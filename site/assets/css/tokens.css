@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Design tokens — Deployment Control Room
+   Direction: technical blueprint / dark control-room editorial
+   ========================================================================== */
+
+:root {
+  /* --- Surface palette -------------------------------------------------- */
+  --c-void: oklch(12% 0.022 264);
+  --c-bg: oklch(16% 0.024 264);
+  --c-surface: oklch(20% 0.026 264);
+  --c-surface-hi: oklch(24% 0.028 264);
+  --c-line: oklch(32% 0.024 264);
+  --c-line-soft: oklch(26% 0.02 264);
+
+  /* --- Text ------------------------------------------------------------- */
+  --c-text: oklch(96% 0.008 264);
+  --c-text-dim: oklch(74% 0.018 264);
+  --c-text-faint: oklch(58% 0.02 264);
+
+  /* --- Semantic accents -------------------------------------------------- */
+  --c-signal: oklch(79% 0.158 66);      /* amber  — primary / build */
+  --c-flow: oklch(81% 0.126 202);       /* cyan   — pipeline / flow */
+  --c-secure: oklch(72% 0.152 302);     /* violet — security / policy */
+  --c-ok: oklch(77% 0.158 156);         /* green  — healthy / shipped */
+  --c-warn: oklch(82% 0.148 88);        /* yellow — in progress */
+  --c-halt: oklch(66% 0.196 24);        /* red    — blocked */
+
+  /* --- Typography -------------------------------------------------------- */
+  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --text-micro: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
+  --text-lead: clamp(1.05rem, 0.98rem + 0.4vw, 1.3rem);
+  --text-h3: clamp(1.15rem, 1.05rem + 0.5vw, 1.5rem);
+  --text-h2: clamp(1.9rem, 1.3rem + 2.6vw, 3.4rem);
+  --text-hero: clamp(2.6rem, 1rem + 7.4vw, 7rem);
+
+  --track-tight: -0.03em;
+  --track-label: 0.16em;
+
+  /* --- Space / rhythm ----------------------------------------------------- */
+  --space-section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --gutter: clamp(1.15rem, 0.6rem + 2.4vw, 3rem);
+  --shell: 78rem;
+
+  /* --- Radii — deliberately mixed, not uniform ---------------------------- */
+  --r-chip: 999px;
+  --r-card: 4px;
+  --r-panel: 10px;
+
+  /* --- Motion ------------------------------------------------------------- */
+  --dur-fast: 140ms;
+  --dur-mid: 320ms;
+  --dur-slow: 720ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+
+  /* --- Depth --------------------------------------------------------------- */
+  --shadow-panel: 0 1px 0 oklch(100% 0 0 / 0.04) inset,
+                  0 18px 40px -24px oklch(0% 0 0 / 0.9);
+  --shadow-lift: 0 1px 0 oklch(100% 0 0 / 0.06) inset,
+                 0 28px 60px -28px oklch(0% 0 0 / 1);
+  --glow-signal: 0 0 0 1px oklch(79% 0.158 66 / 0.35),
+                 0 12px 40px -18px oklch(79% 0.158 66 / 0.55);
+}
+
+/* Light theme is a deliberate opt-in, not a default flip. */
+:root[data-theme='light'] {
+  --c-void: oklch(96% 0.006 264);
+  --c-bg: oklch(98.5% 0.004 264);
+  --c-surface: oklch(100% 0 0);
+  --c-surface-hi: oklch(97% 0.006 264);
+  --c-line: oklch(87% 0.012 264);
+  --c-line-soft: oklch(92% 0.008 264);
+  --c-text: oklch(21% 0.024 264);
+  --c-text-dim: oklch(45% 0.022 264);
+  --c-text-faint: oklch(60% 0.018 264);
+  --c-signal: oklch(58% 0.152 56);
+  --c-flow: oklch(56% 0.118 218);
+  --c-secure: oklch(52% 0.166 300);
+  --c-ok: oklch(54% 0.146 156);
+  --c-warn: oklch(64% 0.142 78);
+  --shadow-panel: 0 1px 2px oklch(0% 0 0 / 0.06), 0 12px 28px -22px oklch(0% 0 0 / 0.4);
+  --shadow-lift: 0 2px 6px oklch(0% 0 0 / 0.08), 0 24px 48px -28px oklch(0% 0 0 / 0.45);
+}
