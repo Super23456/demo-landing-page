@@ -24,6 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check i18n keys
+        run: python3 scripts/check-i18n.py
+
       - uses: docker/setup-buildx-action@v3
 
       - name: Build image
@@ -72,6 +75,8 @@ jobs:
           curl -fsS http://localhost:8080/healthz | grep -q '^ok$'
           curl -fsS http://localhost:8080/ | grep -q '<title>'
           curl -fsS -o /dev/null http://localhost:8080/assets/js/main.js
+          curl -fsS -o /dev/null http://localhost:8080/assets/js/i18n.js
+          curl -fsS http://localhost:8080/assets/i18n/th.json | python3 -c "import json,sys; json.load(sys.stdin)"
           # Security headers must survive in the asset location too.
           curl -fsS -D - -o /dev/null http://localhost:8080/assets/css/base.css \
             | grep -qi 'x-content-type-options: nosniff'

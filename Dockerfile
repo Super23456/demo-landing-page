@@ -14,7 +14,7 @@ COPY site/ ./site/
 RUN set -eux; \
     test -s site/index.html; \
     find site -type f \
-        \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.svg' \) \
+        \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.svg' -o -name '*.json' \) \
         -exec sh -c 'gzip -9 -c "$1" > "$1.gz"' _ {} \; ; \
     echo "assets prepared:"; find site -type f | sort
 

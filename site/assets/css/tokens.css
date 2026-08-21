@@ -26,7 +26,7 @@
   --c-halt: oklch(66% 0.196 24);        /* red    — blocked */
 
   /* --- Typography -------------------------------------------------------- */
-  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Noto Sans Thai', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   --text-micro: 0.6875rem;
@@ -84,4 +84,10 @@
   --c-warn: oklch(64% 0.142 78);
   --shadow-panel: 0 1px 2px oklch(0% 0 0 / 0.06), 0 12px 28px -22px oklch(0% 0 0 / 0.4);
   --shadow-lift: 0 2px 6px oklch(0% 0 0 / 0.08), 0 24px 48px -28px oklch(0% 0 0 / 0.45);
+}
+
+html[lang="th"] {
+  --font-display: 'Noto Sans Thai', 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --track-tight: 0em;
+  --track-label: 0.04em;
 }

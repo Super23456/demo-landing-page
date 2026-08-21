@@ -44,11 +44,19 @@
     });
   }
 
+  function t(key, fallback) {
+    return (window.CRI18n && window.CRI18n.t(key, fallback)) || fallback;
+  }
+
   function syncToggleLabel(toggle) {
     if (!toggle) return;
     var isLight = document.documentElement.getAttribute('data-theme') === 'light';
     toggle.textContent = isLight ? '☀' : '☾';
-    toggle.setAttribute('aria-label', isLight ? 'สลับเป็นธีมมืด' : 'สลับเป็นธีมสว่าง');
+    toggle.setAttribute(
+      'aria-label',
+      t(isLight ? 'a11y.themeToDark' : 'a11y.themeToLight', isLight ? 'Switch to dark theme' : 'Switch to light theme')
+    );
+    toggle.setAttribute('title', t('a11y.themeTitle', 'Switch theme'));
   }
 
   /* --- Mobile navigation -------------------------------------------------- */
@@ -166,9 +174,9 @@
         .join('\n');
 
       copyText(commands).then(function () {
-        flash(button, 'copied', true);
+        flash(button, t('quickstart.copied', 'copied'), true);
       }).catch(function () {
-        flash(button, 'copy failed', false);
+        flash(button, t('quickstart.copyFailed', 'copy failed'), false);
       });
     });
   }
@@ -201,7 +209,7 @@
     button.textContent = label;
     button.setAttribute('data-copied', String(success));
     window.setTimeout(function () {
-      button.textContent = 'copy';
+      button.textContent = t('quickstart.copy', 'copy');
       button.setAttribute('data-copied', 'false');
     }, 1800);
   }
@@ -214,4 +222,7 @@
   initSpy();
   initTabs();
   initCopy();
+  document.addEventListener('cr:lang', function () {
+    syncToggleLabel(document.getElementById('theme-toggle'));
+  });
 })();

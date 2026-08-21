@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "title": "Deployment Control Room — DevOps Toolchain & Roadmap",
+    "description": "Landing page สาธิต DevOps toolchain ครบทั้ง 8 สเตจ พร้อม roadmap 4 เฟส และ DORA metrics — build เป็น Docker image ได้ทันที",
+    "ogDescription": "แผนภาพ toolchain 8 สเตจ, roadmap 4 เฟส และ DORA metrics ในหน้าเดียว"
+  },
+  "a11y": {
+    "skip": "ข้ามไปยังเนื้อหาหลัก",
+    "brand": "Deployment Control Room หน้าแรก",
+    "nav": "เมนูหลัก",
+    "lang": "ภาษา",
+    "menu": "เปิด/ปิดเมนู",
+    "panel": "ตัวอย่างสถานะ pipeline",
+    "tabs": "วิธีรัน",
+    "themeTitle": "สลับธีม",
+    "themeToLight": "สลับเป็นธีมสว่าง",
+    "themeToDark": "สลับเป็นธีมมืด"
+  },
+  "nav": {
+    "pipeline": "Pipeline",
+    "toolchain": "Toolchain",
+    "roadmap": "Roadmap",
+    "metrics": "Metrics",
+    "quickstart": "Quickstart"
+  },
+  "hero": {
+    "eyebrow": "Reference DevOps Platform · v1.0",
+    "line1": "ส่งของขึ้น",
+    "line2": "<em>production</em>",
+    "line3": "ทุกวัน โดยไม่กลัว",
+    "lead": "พิมพ์เขียวของ toolchain ที่ร้อยทุกสเตจตั้งแต่ <b>Plan → Monitor</b> เข้าด้วยกัน พร้อม roadmap 4 เฟสที่บอกชัดว่าอะไรทำก่อน อะไรรอได้ และวัดผลด้วยตัวเลขอะไร",
+    "ctaPrimary": "ดู Roadmap",
+    "ctaSecondary": "สำรวจ Toolchain",
+    "note": "หน้านี้เป็น static site · build เป็น Docker image ~93 MB · เสิร์ฟด้วย nginx alpine แบบ non-root"
+  },
+  "stat": {
+    "stages": "ครอบคลุมทั้งวงจร",
+    "tools": "เครื่องมือที่เลือกใช้จริง",
+    "phases": "โรดแมป 12 เดือน",
+    "cmd": "docker compose up"
+  },
+  "pipeline": {
+    "eyebrow": "01 — Pipeline",
+    "title": "แปดสเตจ หนึ่งสายพาน<br>ไม่มีช่วงไหนที่ทำมือ",
+    "lead": "ทุกสเตจมีเจ้าของ มีเครื่องมือ และมีเกณฑ์ผ่าน/ไม่ผ่านที่ชัดเจน งานที่ยังทำมืออยู่คือหนี้ที่ต้องขึ้น roadmap",
+    "hint": "เลื่อนแนวนอนเพื่อดูสเตจถัดไป"
+  },
+  "stage": {
+    "plan": {
+      "title": "วางแผน",
+      "body": "ตัดงานเป็นชิ้นที่ปล่อยได้ใน 1–3 วัน ทุกใบมี acceptance criteria"
+    },
+    "code": {
+      "title": "เขียนโค้ด",
+      "body": "Trunk-based, PR อายุสั้น, review ภายใน 4 ชม. เป็นข้อตกลงของทีม"
+    },
+    "build": {
+      "title": "บิลด์",
+      "body": "Build ครั้งเดียวได้ artifact เดียว ใช้ซ้ำทุก environment ไม่ build ใหม่"
+    },
+    "test": {
+      "title": "ทดสอบ",
+      "body": "Unit → integration → e2e วิ่งขนาน เกณฑ์ coverage ขั้นต่ำ 80%"
+    },
+    "release": {
+      "title": "ออกเวอร์ชัน",
+      "body": "Semantic version อัตโนมัติ, เซ็น image, แนบ SBOM ไปกับทุก release"
+    },
+    "deploy": {
+      "title": "ดีพลอย",
+      "body": "GitOps — Git คือ single source of truth, rollback = revert commit"
+    },
+    "operate": {
+      "title": "ดูแลระบบ",
+      "body": "Infra ทุกชิ้นมาจากโค้ด ไม่มีการแก้ผ่านหน้าคอนโซล"
+    },
+    "monitor": {
+      "title": "เฝ้าระวัง",
+      "body": "SLO เป็นตัวตั้ง alert ผูกกับ error budget ไม่ใช่ผูกกับ CPU"
+    }
+  },
+  "toolchain": {
+    "eyebrow": "02 — Toolchain",
+    "title": "เครื่องมือที่เลือกแล้ว<br>พร้อมเหตุผลว่าทำไม",
+    "lead": "ไม่ได้เลือกเพราะดัง แต่เลือกเพราะเข้ากับขนาดทีม ต้นทุนที่รับได้ และทางออกตอนอยากย้าย"
+  },
+  "cell": {
+    "source": {
+      "title": "Plan & Source",
+      "body": "งานทุกชิ้นสาวกลับไปหา commit ได้ และ commit ทุกก้อนสาวกลับไปหาใบงานได้",
+      "t1": "repo, PR, branch protection, CODEOWNERS",
+      "t2": "ต้นทางของ changelog และเลขเวอร์ชัน",
+      "t3": "บันทึกการตัดสินใจไว้ในรีโป ไม่ใช่ในแชท"
+    },
+    "ci": {
+      "title": "CI — Build & Test",
+      "body": "เป้าหมายคือรู้ผลภายใน 10 นาที ถ้าเกินนั้นคนจะเลิกรอแล้วเดาเอา",
+      "t1": "reusable workflow + matrix build",
+      "t2": "layer cache ข้าม runner",
+      "t3": "unit, e2e และ load ในสายเดียวกัน"
+    },
+    "containers": {
+      "title": "Containers",
+      "body": "Image เล็ก รันด้วย non-root และ pin digest เสมอ",
+      "t1": "multi-stage build",
+      "t2": "runtime ของ static site",
+      "t3": "registry + retention policy"
+    },
+    "infra": {
+      "title": "Infrastructure",
+      "body": "ไม่มี resource ไหนเกิดจากการคลิกในคอนโซล",
+      "t1": "network, cluster, IAM",
+      "t2": "แพ็กเกจของ workload",
+      "t3": "โหนดนอกคลัสเตอร์"
+    },
+    "delivery": {
+      "title": "Delivery",
+      "body": "สถานะจริงบนคลัสเตอร์ต้องตรงกับสิ่งที่อยู่ใน Git เสมอ",
+      "t1": "sync + drift detection",
+      "t2": "canary อัตโนมัติ",
+      "t3": "ค่าต่างกันรายสภาพแวดล้อม"
+    },
+    "observability": {
+      "title": "Observability",
+      "body": "วัดจากมุมผู้ใช้ก่อน แล้วค่อยไล่ลงไปหาสาเหตุที่ชั้นล่าง",
+      "t1": "มาตรฐานกลางของ trace/metric/log",
+      "t2": "alert ผูกกับ SLO ไม่ใช่ CPU",
+      "t3": "แดชบอร์ดและ log ที่ค้นได้"
+    },
+    "security": {
+      "title": "Security & Supply chain",
+      "body": "ด่านความปลอดภัยอยู่ใน pipeline ไม่ใช่รอตรวจตอนใกล้ขึ้น production",
+      "t1": "กัน secret หลุดตั้งแต่ pre-commit",
+      "t2": "สแกน image และ IaC",
+      "t3": "เซ็น image และแนบ SBOM"
+    }
+  },
+  "roadmap": {
+    "eyebrow": "03 — Roadmap",
+    "title": "สี่เฟส สิบสองเดือน<br>แต่ละเฟสจบด้วยของที่ใช้ได้จริง",
+    "lead": "ไม่ทำทุกอย่างพร้อมกัน แต่ละเฟสต้องส่งมอบความสามารถที่วัดผลได้ ก่อนขยับไปเฟสถัดไป"
+  },
+  "status": {
+    "done": "เสร็จแล้ว",
+    "active": "กำลังทำ",
+    "next": "ถัดไป",
+    "planned": "วางแผนไว้"
+  },
+  "phase": {
+    "1": {
+      "when": "Phase 1 · Q2 2026",
+      "title": "วางฐาน",
+      "goal": "หยุดการ deploy ด้วยมือ และทำให้ทุกคน build ได้เหมือนกัน",
+      "d1": "<b>รวมรีโปและตั้ง branch protection</b> — trunk-based, บังคับ review 1 คน, บังคับ status check",
+      "d2": "<b>Dockerfile มาตรฐาน</b> — multi-stage, non-root, healthcheck ครบทุกบริการ",
+      "d3": "<b>CI ขั้นต้น</b> — lint, test, build ทุก PR รู้ผลภายใน 10 นาที",
+      "k1": "Lead time <b>3 วัน → 8 ชม.</b>",
+      "k2": "Build ซ้ำได้ <b>100%</b>"
+    },
+    "2": {
+      "when": "Phase 2 · Q3 2026",
+      "title": "อัตโนมัติเต็มสาย",
+      "goal": "จาก merge ถึง production โดยไม่ต้องมีใครกดปุ่ม",
+      "d1": "<b>GitOps ด้วย Argo CD</b> — staging sync อัตโนมัติ, production ต้องอนุมัติ",
+      "d2": "<b>Canary + auto rollback</b> — Flagger ตัดสินจาก error rate และ p95 latency",
+      "d3": "<b>Ephemeral preview per PR</b> — ทุก PR ได้ URL ของตัวเอง ลบทิ้งเมื่อ merge",
+      "k1": "Deploy <b>สัปดาห์ละ 1 → วันละ 5</b>",
+      "k2": "Rollback <b>&lt; 5 นาที</b>"
+    },
+    "3": {
+      "when": "Phase 3 · Q4 2026",
+      "title": "ปลอดภัยและมองเห็น",
+      "goal": "รู้ปัญหาก่อนลูกค้าโทรมา และพิสูจน์ที่มาของทุก artifact ได้",
+      "d1": "<b>SLO + error budget</b> — availability 99.9%, alert ผูกกับ budget burn rate",
+      "d2": "<b>Tracing ครบทุกบริการ</b> — OpenTelemetry auto-instrument ทั้ง 12 บริการ",
+      "d3": "<b>Supply chain security</b> — เซ็นด้วย Cosign, แนบ SBOM, บล็อก image ที่มี CVE ระดับ critical",
+      "k1": "MTTR <b>4 ชม. → 30 นาที</b>",
+      "k2": "Critical CVE ที่หลุดขึ้น prod <b>0</b>"
+    },
+    "4": {
+      "when": "Phase 4 · Q1–Q2 2027",
+      "title": "ขยายเป็นแพลตฟอร์ม",
+      "goal": "ทีมใหม่ขึ้นระบบเองได้ภายในหนึ่งวัน โดยไม่ต้องรอทีม platform",
+      "d1": "<b>Golden path template</b> — สร้างบริการใหม่พร้อม CI/CD และแดชบอร์ดในคำสั่งเดียว",
+      "d2": "<b>Policy as code</b> — OPA/Kyverno บังคับมาตรฐานแทนการรีวิวด้วยสายตา",
+      "d3": "<b>FinOps &amp; autoscaling</b> — เห็นต้นทุนรายบริการ พร้อม right-sizing อัตโนมัติ",
+      "k1": "Onboarding บริการใหม่ <b>2 สัปดาห์ → 1 วัน</b>",
+      "k2": "ต้นทุนต่อ request <b>-30%</b>"
+    }
+  },
+  "metrics": {
+    "eyebrow": "04 — DORA",
+    "title": "ถ้าวัดไม่ได้<br>ก็ไม่รู้ว่าดีขึ้นจริงไหม",
+    "lead": "สี่ตัวชี้วัดที่ใช้ตัดสินว่า roadmap คุ้มค่าหรือไม่ ตัวเลขในหน้านี้เป็นข้อมูลสาธิต",
+    "df": "Deployment frequency",
+    "lt": "Lead time for change",
+    "cfr": "Change failure rate",
+    "ttr": "Time to restore",
+    "perDay": " /วัน",
+    "hours": " ชม.",
+    "minutes": " นาที",
+    "f1": "จาก <s>1 / สัปดาห์</s> เมื่อ 6 เดือนก่อน",
+    "f2": "จาก <s>3 วัน</s> — เป้าหมายถัดไป 2 ชม.",
+    "f3": "จาก <s>18%</s> หลังเปิด canary",
+    "f4": "จาก <s>4 ชม.</s> — เป้าหมาย 15 นาที"
+  },
+  "quickstart": {
+    "eyebrow": "05 — Quickstart",
+    "title": "รันเองได้ในเครื่อง<br>ด้วยคำสั่งเดียว",
+    "lead": "ทั้งหน้าเป็น static asset ล้วน ไม่มี runtime dependency นอกจาก nginx",
+    "copy": "คัดลอก",
+    "copied": "คัดลอกแล้ว",
+    "copyFailed": "คัดลอกไม่ได้",
+    "out1": "# เปิด http://localhost:8080",
+    "out2": "# health check: curl -f http://localhost:8080/healthz",
+    "factsTitle": "สิ่งที่อยู่ใน image",
+    "fact": {
+      "base": "<b>nginx:1.29-alpine</b> — ไม่มี toolchain ของ build หลงเหลืออยู่ใน layer สุดท้าย",
+      "user": "รันด้วย <b>non-root (uid 101)</b> และเปิดพอร์ต <b>8080</b> ที่ไม่ใช่ privileged port",
+      "health": "มี <b>HEALTHCHECK</b> ยิงไปที่ <b>/healthz</b> ให้ orchestrator ใช้ตัดสินสถานะ",
+      "headers": "ตั้ง <b>CSP, HSTS, X-Content-Type-Options</b> และ <b>Referrer-Policy</b> จากฝั่ง nginx",
+      "cache": "asset cache <b>30 วัน</b> ส่วน <b>index.html</b> ตั้ง <b>no-cache</b> เสมอ เพื่อไม่ให้เบราว์เซอร์ค้างอยู่กับ build เก่า",
+      "gzip": "ไฟล์ถูก <b>pre-compress</b> ตั้งแต่ตอน build แล้วเสิร์ฟผ่าน <b>gzip_static</b> ไม่ต้องบีบซ้ำทุก request"
+    }
+  },
+  "callout": {
+    "title": "เอา blueprint นี้ไปใช้ต่อได้เลย",
+    "body": "โครงสร้างทั้งหมดอยู่ในรีโปเดียว ทั้ง Dockerfile, nginx config, compose file และ CI workflow — fork แล้วเปลี่ยนเนื้อหาให้เป็นของทีมคุณ",
+    "cta": "เปิดใน GitHub"
+  },
+  "footer": {
+    "blurb": "โปรเจกต์สาธิตสำหรับอธิบาย DevOps toolchain และ roadmap ให้ทีมและผู้บริหารเห็นภาพเดียวกัน",
+    "contents": "เนื้อหา",
+    "repo": "รีโป",
+    "link": {
+      "pipeline": "Pipeline 8 สเตจ",
+      "metrics": "DORA metrics",
+      "github": "GitHub repository",
+      "docker": "Docker quickstart",
+      "health": "Health endpoint"
+    },
+    "copy": "© 2026 Deployment Control Room · demo project",
+    "built": "built with docker + nginx · no tracking"
+  }
+}
